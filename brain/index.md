@@ -1,6 +1,7 @@
 # Brain Index
 
 ## Projects
+- [[ai-session-phase5-security]] - Phase 5 endpoint review, transfer simulation and platform evidence.
 - [[stage-three-review]] - Stage 3 evidence and Phase 6 handoff.
 - [[ai-session-phase5-browser]] - Live desktop and mobile-width browser verification.
 - [[ai-session-phase5-reconciliation-ui]] - Reconciliation, tamper and snapshot tests, and the Phase 5 wallet UI.

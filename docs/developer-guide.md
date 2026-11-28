@@ -153,3 +153,19 @@ Expected response:
 The generated certificate is for local development only.
 Non-loopback deployments require properly trusted HTTPS
 certificates.
+
+## Seed a local demo
+
+Set the environment variables `LEDGER_DEMO_A_PASSWORD`, `LEDGER_DEMO_B_PASSWORD`
+and `LEDGER_DEMO_ADMIN_PASSWORD` through your local run configuration. Use
+test-only passwords of 12–128 characters. From the repository root run:
+
+```console
+python -m app.demo_seed data/demo.sqlite3
+```
+
+Create the parent directory first. The command creates a new file and refuses
+to replace an existing database. Set `LEDGER_DB_PATH` to that same file in the
+server's local environment, then start the loopback server. The two USER logins
+are `demo-a@example.org` and `demo-b@example.org`. The ADMIN login is
+`demo-admin@example.org`. Each uses its corresponding configured password.
