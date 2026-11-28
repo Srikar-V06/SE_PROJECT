@@ -188,3 +188,12 @@ The following features remain planned:
 - [API specification](openapi.yaml)
 - [Developer guide](developer-guide.md)
 - [UI design](ui-design.md)
+
+## Try the seeded demo
+
+Follow “Seed a local demo” in [the developer guide](developer-guide.md) to set
+the three local test passwords, run `python -m app.demo_seed data/demo.sqlite3`
+and start the server with that database. At `/app/`, sign in as
+`demo-a@example.org` and `demo-b@example.org` in turn to create USD wallets.
+Use `demo-admin@example.org` to fund A's wallet, then sign back in as A to
+transfer to B's wallet ID. Wallets begin with zero balance.

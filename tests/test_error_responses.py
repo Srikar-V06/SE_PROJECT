@@ -55,3 +55,34 @@ def test_idempotency_key_reuse_returns_conflict():
     assert response.status_code == 409
     assert set(body) == {"code", "message"}
     assert body["code"] == "IDEMPOTENCY_KEY_REUSED"
+
+
+def test_unexpected_fields_are_rejected_without_echo(client):
+    for path in ("/health?unrecognized=synthetic-value", "/auth/login?role=ADMIN"):
+        response = (client.get(path) if path.startswith("/health")
+                    else client.post(path, json={}))
+        assert_error(response, 400, "VALIDATION_ERROR")
+        assert "synthetic-value" not in response.text
+    assert_error(client.request("GET", "/health", json={"unused": True}), 400, "VALIDATION_ERROR")
+
+
+def test_malformed_body_uses_validation_catalogue(client):
+    response = client.post("/auth/login", content=b"\xff", headers={"Content-Type": "application/json"})
+    assert_error(response, 400, "VALIDATION_ERROR")
+
+
+def test_uvicorn_logs_hide_request_target_and_exception(client, caplog):
+    import logging
+
+    with caplog.at_level(logging.INFO):
+        logging.getLogger("uvicorn.access").info(
+            '%s - "%s %s HTTP/%s" %d', "local", "GET", "/health?unused=synthetic-value", "1.1", 400
+        )
+        try:
+            raise RuntimeError("synthetic-value")
+        except RuntimeError:
+            logging.getLogger("uvicorn.error").exception("request failed")
+    assert "[request]" in caplog.text
+    assert "Server operation failed" in caplog.text
+    assert "synthetic-value" not in caplog.text
+    assert "Traceback" not in caplog.text

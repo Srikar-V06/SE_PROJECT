@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -12,10 +13,35 @@ from ledger_api.domain.errors import LedgerError
 from ledger_api.routes import router
 
 
+def omit_request_target(record):
+    # Uvicorn's request target includes raw path and query values.
+    if isinstance(record.args, tuple) and len(record.args) == 5:
+        client, method, _, version, status = record.args
+        record.args = (client, method, "[request]", version, status)
+    return True
+
+
+def omit_server_traceback(record):
+    if record.exc_info or record.exc_text:
+        record.msg = "Server operation failed"
+        record.args = ()
+        record.exc_info = None
+        record.exc_text = None
+    return True
+
+
 @asynccontextmanager
 async def lifespan(app):
     app.state.auth = configured_service()
-    yield
+    access = logging.getLogger("uvicorn.access")
+    server = logging.getLogger("uvicorn.error")
+    access.addFilter(omit_request_target)
+    server.addFilter(omit_server_traceback)
+    try:
+        yield
+    finally:
+        server.removeFilter(omit_server_traceback)
+        access.removeFilter(omit_request_target)
 
 
 app = FastAPI(title="Financial Ledger and Digital Wallet API", lifespan=lifespan)
@@ -40,6 +66,8 @@ async def invalid_request(request, exc):
 
 @app.exception_handler(HTTPException)
 async def http_error(request, exc):
+    if exc.status_code == 400:
+        return error(400, "VALIDATION_ERROR", "Invalid request")
     code = {404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}.get(
         exc.status_code, "HTTP_ERROR"
     )
@@ -74,8 +102,3 @@ async def domain_error(request, exc):
 @app.exception_handler(Exception)
 async def internal_error(request, exc):
     return error(500, "INTERNAL_ERROR", "Internal server error")
-
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}

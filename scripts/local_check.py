@@ -1,5 +1,7 @@
+import argparse
 import json
 import os
+import platform
 import socket
 import subprocess
 import sys
@@ -51,6 +53,11 @@ def start_server(port, database_path):
     return server, False
 
 def main():
+    parser = argparse.ArgumentParser(description="Run the local project checks")
+    parser.add_argument("--browser", action="store_true", help="include desktop and phone UI journeys")
+    args = parser.parse_args()
+    print(f"Platform: {platform.system()} {platform.release()}, Python {platform.python_version()}")
+    sql_ok = run_command("SQL parameter binding", ["scripts/check_sql.py"])
     with tempfile.TemporaryDirectory() as output:
         build_ok = run_command(
             "1. Build",
@@ -60,6 +67,10 @@ def main():
     lint_ok = run_command("2. Lint", ["-m", "ruff", "check", "."])
 
     tests_ok = run_command("3. Tests", ["-m", "pytest", "-q"])
+
+    if args.browser:
+        browser_ok = run_command("Browser UI", ["-m", "pytest", "-q", "tests/browser/wallet_browser.py"])
+        tests_ok = tests_ok and browser_ok
 
     server = None
     server_ok = False
@@ -102,6 +113,7 @@ def main():
     print(f"5. Health endpoint: {'PASS' if health_ok else 'FAIL'}")
 
     passed = all([
+        sql_ok,
         build_ok,
         lint_ok,
         tests_ok,

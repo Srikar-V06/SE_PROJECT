@@ -153,7 +153,7 @@ class AuthService:
             return Principal(user, session["session_id"])
 
 
-def configured_service():
-    db = SQLiteDatabase(os.environ.get("LEDGER_DB_PATH", "data/ledger.sqlite3"))
+def configured_service(database_path=None):
+    db = SQLiteDatabase(database_path or os.environ.get("LEDGER_DB_PATH", "data/ledger.sqlite3"))
     db.initialize()
     return AuthService(db, SystemClock(), UUIDProvider(), SecureTokenProvider())

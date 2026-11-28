@@ -18,7 +18,7 @@ from ledger_api.auth import (
     WalletExists,
     timestamp,
 )
-from ledger_api.domain.errors import NotFoundError
+from ledger_api.domain.errors import NotFoundError, ValidationError
 from ledger_api.repositories.accounts import AccountRepository
 from ledger_api.repositories.sessions import SessionRepository
 from ledger_api.repositories.wallets import WalletRepository
@@ -27,7 +27,22 @@ from ledger_api.services.reconciliation import ReconciliationReport, reconcile
 from ledger_api.services.reversals import ReversalService
 from ledger_api.services.wallet_operations import WalletOperations
 
-router = APIRouter()
+
+async def validate_request_fields(request: Request) -> None:
+    route = request.scope["route"].dependant
+    allowed = {field.alias for field in route.query_params}
+    for name in request.query_params:
+        if name not in allowed or len(request.query_params.getlist(name)) != 1:
+            raise ValidationError("Unexpected or repeated query field")
+    if not route.body_params:
+        async for chunk in request.stream():
+            if chunk:
+                raise ValidationError("Unexpected request body")
+    if len(request.headers.getlist("idempotency-key")) > 1:
+        raise ValidationError("Repeated Idempotency-Key")
+
+
+router = APIRouter(dependencies=[Depends(validate_request_fields)])
 
 
 def service(request: Request) -> AuthService:
@@ -40,8 +55,8 @@ Bearer = Annotated[
 ]
 
 
-def current_user(auth: Service, bearer: Bearer) -> Principal:
-    if bearer is None:
+def current_user(auth: Service, bearer: Bearer, request: Request) -> Principal:
+    if bearer is None or len(request.headers.getlist("authorization")) != 1:
         raise Unauthenticated()
     return auth.authenticate(bearer.credentials)
 
@@ -295,3 +310,8 @@ def get_ledger_entries(
         limit=limit,
         offset=offset,
     )
+
+
+@router.get("/health")
+def health():
+    return {"status": "ok"}

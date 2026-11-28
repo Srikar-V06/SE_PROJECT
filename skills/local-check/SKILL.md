@@ -54,3 +54,8 @@ SK-4, TQ-6, P-2.
 ## Based on
 
 [[testing-strategy]], [[github-actions]]
+For Phase 5 platform evidence, run `python scripts/local_check.py --browser` after
+installing Playwright and Chromium (`python -m pip install playwright` and
+`python -m playwright install chromium`). The script also checks application SQL.
+Record the printed OS and Python version, five check results and desktop/phone
+browser result in [[ai-session-phase5-security]]. A failing browser run fails the command.
