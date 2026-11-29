@@ -86,8 +86,8 @@ Release milestone: v0.3.0.
 
 | Task | Owner | Branch |
 |---|---|---|
-| Final cleanup | Srikar | fix/final-cleanup |
-| Final integrity tests | Srikar | test/final-integrity |
+| Final cleanup | Bharath (taking over from Srikar) | fix/final-cleanup |
+| Final integrity tests | Bharath (taking over from Srikar) | test/final-integrity |
 | Demo script and rehearsal | Pradyumna | test/final-demo |
 | Traceability and release preparation | Haneesh | docs/final-release |
 | Final documentation | Bharath | docs/final-documentation |

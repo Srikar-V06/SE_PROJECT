@@ -148,6 +148,11 @@ brain schema audit no longer uses `continue-on-error`.
 
 ## Test Status
 
+The suite now includes Phase 5 browser, API system, reconciliation mismatch,
+security-boundary, 50-client concurrency, restart durability and opt-in
+performance tests. The local Windows timing run exceeded the NFR-1 p95 targets;
+10,000-entry reconciliation and restart durability passed. Check the current
+GitHub Actions matrix before reporting Windows, macOS and Linux verification.
 Phase 5 system, security, concurrency and performance coverage is present in
 the repository. Performance timing tests are opt-in; their last local Windows
 run exceeded the NFR-1 transfer and wallet-read latency limits, while
@@ -181,8 +186,7 @@ results must be confirmed from CI before recording cross-platform verification.
 The merged Phase 3 unit testing and CI work in PRs #29-32
 reported 45 passing tests and 86% code coverage.
 
-Tests for production helpers that have not yet been implemented
-remain pending.
+These figures are historical Phase 3 results, not the current suite total.
 
 ## Phase 4 idempotency verification
 
