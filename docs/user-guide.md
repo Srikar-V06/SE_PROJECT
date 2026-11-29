@@ -179,9 +179,12 @@ Use **Overview** to check balances, **Wallets** to create and refresh wallets,
 **Transfer** to send funds, and **Activity** to inspect wallet history and
 transaction details.
 
-Sign in with an administrator account to access **Admin**. From there you
-can fund a wallet, reverse a transaction, run reconciliation, look up a wallet
-or transaction by ID, and browse the global ledger.
+On the sign-in screen, choose **Sign in as admin** and enter the email and
+password for your provisioned administrator account. This opens **Admin**
+directly. From there you can fund a wallet, reverse a transaction, run
+reconciliation, look up a wallet or transaction by ID, and browse the global
+ledger. To provision a separate administrator account, use the local
+`create-admin` command in the [developer guide](developer-guide.md).
 
 The desktop and 360-pixel cases in `tests/browser/wallet_browser.py` exercise
 these views and their role restrictions.

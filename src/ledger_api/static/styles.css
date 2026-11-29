@@ -259,6 +259,8 @@ legend { padding: 0 5px; color: #71717a; font-size: 11px; }
 .entry-list article { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px; background: var(--surface-subtle); border: 1px solid #eeeef0; border-radius: 7px; }
 .entry-list article p { margin: 0; color: #52525b; font-size: 11px; }
 #reconcile, #load-admin-ledger { margin-top: 12px; }
+#admin-ledger-status { margin: 10px 0 0; font-size: 12px; }
+#admin-ledger-status:empty { display: none; }
 #report:not(:empty), #admin-wallet-result:not(:empty) { margin-top: 12px; color: #52525b; font-size: 12px; }
 #report p, #admin-wallet-result p { margin-bottom: 6px; }
 #receipt-details { display: grid; gap: 4px; color: #52525b; font-size: 12px; }

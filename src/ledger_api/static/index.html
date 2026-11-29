@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Wallet | Code Vibers</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./styles.css?v=2">
+    <script type="module" src="./app.js?v=2"></script>
 </head>
 
 <body>
@@ -27,8 +27,8 @@
 
         <section id="login-view" class="auth-card">
             <p class="eyebrow">WELCOME BACK</p>
-            <h1>Sign in to your wallet</h1>
-            <p class="muted">Manage your digital wallets securely.</p>
+            <h1 id="login-title" tabindex="-1">Sign in to your wallet</h1>
+            <p id="login-description" class="muted">Use your wallet account credentials.</p>
 
             <form id="login-form" method="post">
                 <label for="login-email">Email address</label>
@@ -52,11 +52,15 @@
                 <button type="submit">Sign in</button>
             </form>
 
-            <p class="switch-view">
+            <p id="register-option" class="switch-view">
                 New to Digital Wallet?
                 <button type="button" id="show-register" class="text-button">
                     Create account
                 </button>
+            </p>
+            <p class="switch-view">
+                <button type="button" id="show-admin-login" class="text-button">Sign in as admin</button>
+                <button type="button" id="show-user-login" class="text-button" hidden>Back to wallet sign-in</button>
             </p>
         </section>
 
@@ -300,11 +304,12 @@
                     </div>
                     <section class="panel operations-panel">
                         <h2>Global ledger</h2>
-                        <button id="load-admin-ledger">View ledger entries</button>
+                        <button id="load-admin-ledger" type="button">View ledger entries</button>
+                        <p id="admin-ledger-status" class="muted" role="status"></p>
                         <div id="admin-ledger-list" class="entry-list"></div>
                         <nav aria-label="Global ledger pages">
-                            <button id="previous-admin-page" hidden>Previous page</button>
-                            <button id="next-admin-page" hidden>Next page</button>
+                            <button id="previous-admin-page" type="button" hidden>Previous page</button>
+                            <button id="next-admin-page" type="button" hidden>Next page</button>
                         </nav>
                     </section>
                 </section>

@@ -44,11 +44,18 @@ async def lifespan(app):
         access.removeFilter(omit_request_target)
 
 
+class RevalidatedUIFiles(StaticFiles):
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 app = FastAPI(title="Financial Ledger and Digital Wallet API", lifespan=lifespan)
 app.include_router(router)
 app.mount(
     "/app",
-    StaticFiles(directory=Path(__file__).parent / "static", html=True),
+    RevalidatedUIFiles(directory=Path(__file__).parent / "static", html=True),
     name="ui",
 )
 

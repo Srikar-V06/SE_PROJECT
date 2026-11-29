@@ -160,7 +160,7 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         showMessage("Transaction details loaded.");
     }
 
-    function setupEntryList(list, previous, next, walletSelect) {
+    function setupEntryList(list, previous, next, { walletSelect, status } = {}) {
         let offset = 0;
         const view = list.closest("[data-page]");
 
@@ -169,7 +169,14 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
             if (walletSelect && !wallet) return;
             const query = new window.URLSearchParams({ offset: start, limit: pageSize + 1 });
             if (wallet) query.set("wallet_id", wallet);
-            const page = await api("/ledger-entries?" + query);
+            if (status) status.textContent = "Loading ledger entries…";
+            let page;
+            try {
+                page = await api("/ledger-entries?" + query);
+            } catch (error) {
+                if (status?.textContent) status.textContent = error.message;
+                throw error;
+            }
             if (wallet !== walletSelect?.value) return;
 
             offset = start;
@@ -187,8 +194,15 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
             }
             previous.hidden = start === 0;
             next.hidden = page.entries.length <= pageSize;
-            if (!page.entries.length) line(list, "No ledger entries.");
-            showMessage("Ledger entries loaded. Page " + (start / pageSize + 1) + ".");
+            const pageNumber = start / pageSize + 1;
+            if (status) {
+                status.textContent = page.entries.length
+                    ? `Page ${pageNumber} · Entries ${start + 1}–${start + Math.min(page.entries.length, pageSize)}`
+                    : "No ledger entries yet.";
+            } else if (!page.entries.length) {
+                line(list, "No ledger entries.");
+            }
+            showMessage(status ? "" : "Ledger entries loaded. Page " + pageNumber + ".");
         }
 
         previous.addEventListener("click", () => runAction(() => load(offset - pageSize)));
@@ -198,6 +212,7 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
             reset() {
                 offset = 0;
                 list.replaceChildren();
+                if (status) status.textContent = "";
                 previous.hidden = true;
                 next.hidden = true;
             }
@@ -205,7 +220,7 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
     }
 
     const { load: loadHistory, reset: resetHistory } = setupEntryList(
-        byId("history-list"), byId("previous-page"), byId("next-page"), historyWallet
+        byId("history-list"), byId("previous-page"), byId("next-page"), { walletSelect: historyWallet }
     );
     historyWallet.addEventListener("change", resetHistory);
     byId("history-form").addEventListener("submit", event => {
@@ -213,7 +228,8 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         runAction(() => loadHistory(0));
     });
     const { load: loadAdminLedger, reset: resetAdminLedger } = setupEntryList(
-        byId("admin-ledger-list"), byId("previous-admin-page"), byId("next-admin-page")
+        byId("admin-ledger-list"), byId("previous-admin-page"), byId("next-admin-page"),
+        { status: byId("admin-ledger-status") }
     );
     byId("load-admin-ledger").addEventListener("click", () => runAction(() => loadAdminLedger(0)));
 

@@ -1,10 +1,13 @@
-import { setupOperations } from "./operations.js";
+import { setupOperations } from "./operations.js?v=2";
 
 const loginView = document.getElementById("login-view");
 const registerView = document.getElementById("register-view");
 const dashboardView = document.getElementById("dashboard-view");
 
 const loginForm = document.getElementById("login-form");
+const loginTitle = document.getElementById("login-title");
+const adminLoginButton = document.getElementById("show-admin-login");
+const userLoginButton = document.getElementById("show-user-login");
 const registerForm = document.getElementById("register-form");
 const walletForm = document.getElementById("wallet-form");
 
@@ -24,6 +27,7 @@ let session = null;
 let currentUser = null;
 let expiryTimer = null;
 let busy = false;
+let adminSignIn = false;
 
 const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
 
@@ -64,6 +68,18 @@ function showView(view) {
     loginView.hidden = view !== "login";
     registerView.hidden = view !== "register";
     dashboardView.hidden = view !== "dashboard";
+}
+
+function showLogin(asAdmin) {
+    adminSignIn = asAdmin;
+    loginTitle.textContent = asAdmin ? "Admin sign-in" : "Sign in to your wallet";
+    document.getElementById("login-description").textContent = asAdmin
+        ? "Use your provisioned administrator email and password."
+        : "Use your wallet account credentials.";
+    document.getElementById("register-option").hidden = asAdmin;
+    adminLoginButton.hidden = asAdmin;
+    userLoginButton.hidden = !asAdmin;
+    showView("login");
 }
 
 
@@ -300,6 +316,10 @@ async function refreshWallets() {
 
 async function loadDashboard() {
     const user = await api("/auth/me");
+    if (adminSignIn && user.role !== "ADMIN") {
+        await api("/auth/logout", { method: "POST" });
+        throw new Error("Sign in with an administrator account.");
+    }
 
     currentUser = user;
 
@@ -308,6 +328,7 @@ async function loadDashboard() {
 
     await refreshWallets();
 
+    if (adminSignIn) window.history.replaceState(null, "", adminNav.hash);
     showView("dashboard");
     showPage();
 }
@@ -328,9 +349,19 @@ document.getElementById("show-login").addEventListener(
     () => {
         registerForm.reset();
         showMessage("");
-        showView("login");
+        showLogin(false);
     }
 );
+
+function switchLogin(asAdmin) {
+    loginForm.reset();
+    showMessage("");
+    showLogin(asAdmin);
+    loginTitle.focus();
+}
+
+adminLoginButton.addEventListener("click", () => switchLogin(true));
+userLoginButton.addEventListener("click", () => switchLogin(false));
 
 
 registerForm.addEventListener("submit", async (event) => {
@@ -462,4 +493,4 @@ window.addEventListener("pagehide", () => {
 });
 
 
-showView("login");
+showLogin(window.location.hash === adminNav.hash);
