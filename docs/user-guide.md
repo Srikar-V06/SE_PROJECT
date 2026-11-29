@@ -66,7 +66,7 @@ Financial requests require strict integer amounts between
 
 ## Transfers
 
-The transfer API is implemented in Phase 4.
+In the dashboard, choose your sender wallet and enter the recipient wallet ID.
 
 Endpoint: POST /transfers
 
@@ -81,9 +81,9 @@ details and balanced ledger entries.
 
 The request must include an Idempotency-Key header.
 
-Transfer operations are currently available through the
-interactive API documentation. The browser transfer screen
-will be introduced in Phase 5.
+Enter the amount in major units and select Send transfer. The receipt shows
+the transaction ID and both entries. If the response is lost, choose Retry
+same request on the same page to recover the original result.
 
 ## Wallet funding
 

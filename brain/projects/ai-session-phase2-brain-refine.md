@@ -8,7 +8,7 @@ author: BharathVikas-T
 tags: [ai-session, phase-2, brain-refine]
 sources: [AGENTS.md, Final_Project_Plan.pdf, SDLC_and_Workflow.pdf, https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html, https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html]
 links: ["[[ai-policy]]", "[[authentication-sessions]]"]
-requirements: [SK-2, SK-3, SB-2, SB-5]
+requirements: [SK-2, SK-3, SB-2]
 ---
 
 ## Goal

@@ -24,4 +24,4 @@ GitHub Actions runs repository workflows in response to events such as pushes an
 - In this repository's current `ci.yml` (checked 2026-11-22), build, lint, and test are placeholders; secret scanning and the two Python validators have commands configured.
 
 ## Relevance to this project
-GitHub Actions is the project automation layer for the checks listed in [[testing-strategy]]. The current workflow still needs the Phase 3 implementation work assigned in the project plan; this note records the current placeholder state without treating the checks as complete.
+GitHub Actions is the project automation layer for the checks listed in [[testing-strategy]]. The November 22 observations above describe the early workflow. For implemented CI jobs, three-OS test results and browser coverage, see [[ai-session-phase6-release]].
