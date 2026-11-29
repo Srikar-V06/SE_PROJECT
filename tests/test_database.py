@@ -15,7 +15,7 @@ def test_connection_settings(db):
 
         assert conn.execute(
             "PRAGMA busy_timeout"
-        ).fetchone()[0] == 5000
+        ).fetchone()[0] == 30000
 
         assert conn.execute(
             "PRAGMA synchronous"

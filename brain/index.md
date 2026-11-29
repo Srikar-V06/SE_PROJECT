@@ -1,6 +1,7 @@
 # Brain Index
 
 ## Projects
+- [[ai-session-concurrency-timeout]] - Increased SQLite lock wait to accommodate the 50-transfer write-load check.
 - [[ai-session-dashboard-visual-refresh]] - Vercel-inspired responsive workspace styling for the existing wallet dashboard.
 - [[ai-session-phase6-cleanup]] - Phase 6 cleanup of outdated project status documentation.
 - [[ai-session-phase6-final-integrity]] - Phase 6 corruption detection coverage for hash links, entry ordering, and orphan transactions.
