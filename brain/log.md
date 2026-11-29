@@ -77,3 +77,4 @@
 - 2026-11-28 | add and index | [[ai-session-phase5-security]] | simulate-transfer passed, verified macOS local-check and browser journeys, recorded pending platform evidence | haneeshreddy9
 - 2026-11-28 | add and index | [[ai-session-phase5-performance]] | recorded restart durability, 10,000-entry reconciliation timing and the local NFR-1 latency miss | BharathVikas-T
 - 2026-11-28 | add and index | [[ai-session-phase5-system-tests]] | recorded API lifecycle coverage and 96 passing tests; Ruff and cross-platform CI remain pending | BharathVikas-T
+- 2026-11-29 | add and index | [[ai-session-phase6-release]] | verified the release base, mapped SRS evidence, exercised local-check and brain-query, and recorded outstanding sign-off items | haneeshreddy9
