@@ -8,7 +8,7 @@ author: Srikar-V06
 tags: [policy, ai, sdlc]
 sources: [SDLC_and_Workflow.pdf]
 links: ["[[second-brain]]", "[[agent-skills]]"]
-requirements: [SB-2, SB-3, SB-5, SB-6]
+requirements: [SB-2, SB-3]
 ---
 
 ## Summary

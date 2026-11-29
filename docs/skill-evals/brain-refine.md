@@ -3,7 +3,7 @@
 Date: 2026-11-22
 
 Skill: `skills/brain-refine/SKILL.md`
-Related: SK-2, SB-1, SB-2, SB-5
+Related: SK-2, SB-1, SB-2
 
 ## Method
 

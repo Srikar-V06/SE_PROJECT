@@ -22,7 +22,7 @@
 
 Create and activate a Python virtual environment.
 
-Install the dependencies from requirements.txt.
+Run `python -m pip install -r requirements.txt` from the repository root.
 
 ## Running the application
 
@@ -39,7 +39,12 @@ LEDGER_DB_PATH can be used to configure a different database.
 
 python -m pytest -q
 
-Database-dependent tests use isolated temporary SQLite files.
+Database-dependent tests use isolated temporary SQLite files. Run
+`python scripts/check_sql.py` for the SQL binding check. To exercise the UI,
+install Playwright and Chromium as described in [the test plan](test-plan.md),
+then run `python scripts/local_check.py --browser`. For performance tests, set
+`RUN_PERFORMANCE=1` in the test environment and run
+`python -m pytest -q -s tests/performance/test_performance_and_durability.py`.
 
 ## Running coverage
 

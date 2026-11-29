@@ -4,7 +4,7 @@
 - Date: 2026-11-20
 - Requirements: FR-4.2, FR-4.3, FR-4.4, BR-4, TBD-6
 - Brain note: [[double-entry-bookkeeping]]
-- Issue: #<issue-number>
+- Issue: #12 (database and ledger design)
 
 ## Context
 Money history must be verifiable. If rows can be edited or deleted, balances and audits cannot be trusted. Mistakes still need a way to be corrected.
