@@ -43,7 +43,12 @@ jobs:
       - run: npm run lint:ui
 
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
 
@@ -56,6 +61,7 @@ jobs:
       - run: python -m pytest -q --cov=ledger_api --cov=app --cov-report=term-missing --cov-report=xml
 
       - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
         with:
           name: coverage-report
           path: coverage.xml
@@ -95,7 +101,6 @@ jobs:
       
   validate-brain-schema:
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     steps:
       - uses: actions/checkout@v4

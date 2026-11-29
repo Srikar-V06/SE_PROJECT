@@ -67,6 +67,11 @@ using the migrations. Pytest temporary-directory fixtures will be used.
 - Reconcile the ledger.
 - Log out.
 
+`tests/system/test_financial_lifecycle.py` exercises the complete authenticated
+API lifecycle, including a replayed transfer, transaction details, wallet
+history, reversal, clean reconciliation, final balances and logout revocation.
+The browser equivalent is covered separately by `tests/browser/wallet_browser.py`.
+
 ## Security Test Plan
 
 These tests are performed only against the isolated test application.
@@ -128,6 +133,10 @@ Every push and pull request must run:
 - Secret scanning
 - Brain validation
 - Skill validation
+
+The Python test job runs on `ubuntu-latest`, `windows-latest` and `macos-latest`.
+Coverage XML is uploaded from Linux only. Every CI job is a hard failure; the
+brain schema audit no longer uses `continue-on-error`.
 
 ## Test Status
 
