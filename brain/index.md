@@ -1,6 +1,7 @@
 # Brain Index
 
 ## Projects
+- [[ai-session-phase6-demo]] - cURL, browser and simulate-transfer rehearsal results.
 - [[ai-session-phase6-release]] - Release verification, contribution evidence and hash-chain walkthrough.
 - [[ai-session-concurrency-timeout]] - Increased SQLite lock wait to accommodate the 50-transfer write-load check.
 - [[ai-session-dashboard-visual-refresh]] - Vercel-inspired responsive workspace styling for the existing wallet dashboard.

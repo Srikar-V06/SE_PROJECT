@@ -1,7 +1,10 @@
+import socket
+import threading
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 import pytest
+import uvicorn
 from fastapi.testclient import TestClient
 
 from ledger_api.auth import AuthService
@@ -71,3 +74,26 @@ def client(db, monkeypatch):
 
     with TestClient(app) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def live_api(tmp_path, monkeypatch):
+    monkeypatch.setenv("LEDGER_DB_PATH", str(tmp_path / "browser.sqlite3"))
+    ready = threading.Event()
+
+    class Server(uvicorn.Server):
+        async def startup(self, sockets=None):
+            await super().startup(sockets)
+            ready.set()
+
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        server = Server(uvicorn.Config(app, log_level="warning"))
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        thread.start()
+        try:
+            assert ready.wait(15) and server.started
+            yield f"http://127.0.0.1:{listener.getsockname()[1]}/app/"
+        finally:
+            server.should_exit = True
+            thread.join(10)

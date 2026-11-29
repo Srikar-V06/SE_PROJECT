@@ -78,3 +78,4 @@
 - 2026-11-28 | add and index | [[ai-session-phase5-performance]] | recorded restart durability, 10,000-entry reconciliation timing and the local NFR-1 latency miss | BharathVikas-T
 - 2026-11-28 | add and index | [[ai-session-phase5-system-tests]] | recorded API lifecycle coverage and 96 passing tests; Ruff and cross-platform CI remain pending | BharathVikas-T
 - 2026-11-29 | add and index | [[ai-session-phase6-release]] | verified the release base, mapped SRS evidence, exercised local-check and brain-query, and recorded outstanding sign-off items | haneeshreddy9
+- 2026-11-29 | add and index | [[ai-session-phase6-demo]] | rehearsed cURL and two Chrome widths; SK-5 simulate-transfer passed with six reconciled entries and balances of 2000 and 8000 | Vishwa-Pradyumna
