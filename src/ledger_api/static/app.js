@@ -13,21 +13,45 @@ const walletList = document.getElementById("wallet-list");
 const emptyWallets = document.getElementById("empty-wallets");
 const welcomeName = document.getElementById("welcome-name");
 const userRole = document.getElementById("user-role");
-const navigationLinks = document.querySelectorAll(".nav-link");
+const pageTitle = document.getElementById("page-title");
+const adminNav = document.getElementById("admin-nav");
+const navigationLinks = dashboardView.querySelectorAll(".nav-link");
+const pages = Array.from(dashboardView.querySelectorAll("[data-page]"));
+const overviewBalances = document.getElementById("overview-balances");
+const overviewEmpty = document.getElementById("overview-empty");
 
 let session = null;
 let currentUser = null;
 let expiryTimer = null;
 let busy = false;
 
-for (const link of navigationLinks) {
-    link.addEventListener("click", () => {
-        for (const item of navigationLinks) item.classList.remove("active");
-        link.classList.add("active");
-    });
+const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
+
+function showPage() {
+    if (dashboardView.hidden || currentUser === null) return;
+
+    const requested = pages.find(page => "#" + page.id === window.location.hash);
+    const isAdmin = currentUser.role === "ADMIN";
+    const page = requested && (requested.id !== "admin-panel" || isAdmin)
+        ? requested
+        : pages[0];
+    const hash = "#" + page.id;
+    if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
+
+    adminNav.hidden = !isAdmin;
+    for (const item of pages) item.hidden = item !== page;
+    for (const link of navigationLinks) {
+        const active = link.hash === hash;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    }
+    pageTitle.textContent = page.dataset.page;
+    pageTitle.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
 }
 
-const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
+window.addEventListener("hashchange", showPage);
 
 
 function showMessage(message, type = "") {
@@ -53,11 +77,14 @@ function clearSession(message = "", type = "") {
     }
 
     walletList.replaceChildren();
+    overviewBalances.replaceChildren();
+    overviewEmpty.hidden = false;
     operations.clear();
     emptyWallets.hidden = false;
     welcomeName.textContent = "";
     userRole.textContent = "";
-    document.getElementById("admin-nav").hidden = true;
+    adminNav.hidden = true;
+    for (const page of pages) page.hidden = true;
 
     loginForm.reset();
     registerForm.reset();
@@ -230,8 +257,10 @@ function formatBalance(amountMinor, currency) {
 function renderWallets(wallets) {
     operations.setWallets(wallets);
     walletList.replaceChildren();
+    overviewBalances.replaceChildren();
 
     emptyWallets.hidden = wallets.length !== 0;
+    overviewEmpty.hidden = emptyWallets.hidden;
 
     for (const wallet of wallets) {
         const card = document.createElement("article");
@@ -246,6 +275,11 @@ function renderWallets(wallets) {
             wallet.balance_minor,
             wallet.currency
         );
+
+        const summary = document.createElement("article");
+        summary.className = "wallet-card balance-summary";
+        summary.append(heading.cloneNode(true), balance.cloneNode(true));
+        overviewBalances.append(summary);
 
         const identifier = document.createElement("p");
         identifier.className = "wallet-id";
@@ -271,12 +305,11 @@ async function loadDashboard() {
 
     welcomeName.textContent = `Welcome, ${user.name}`;
     userRole.textContent = user.role;
-    document.getElementById("admin-panel").hidden = user.role !== "ADMIN";
-    document.getElementById("admin-nav").hidden = user.role !== "ADMIN";
 
     await refreshWallets();
 
     showView("dashboard");
+    showPage();
 }
 
 

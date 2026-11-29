@@ -175,9 +175,16 @@ clears the local session and displays an appropriate message.
 
 ## Browser financial operations
 
-The dashboard includes transfer forms and receipts, wallet history, reversal
-controls and administrator reconciliation. The browser workflow is covered by
-the desktop and 360-pixel cases in `tests/browser/wallet_browser.py`.
+Use **Overview** to check balances, **Wallets** to create and refresh wallets,
+**Transfer** to send funds, and **Activity** to inspect wallet history and
+transaction details.
+
+Sign in with an administrator account to access **Admin**. From there you
+can fund a wallet, reverse a transaction, run reconciliation, look up a wallet
+or transaction by ID, and browse the global ledger.
+
+The desktop and 360-pixel cases in `tests/browser/wallet_browser.py` exercise
+these views and their role restrictions.
 
 ## References
 
