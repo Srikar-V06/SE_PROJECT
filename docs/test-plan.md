@@ -114,8 +114,14 @@ endpoint in PR #42. PR #43 added the HTTP race test against the completed endpoi
 
 ## Performance Tests
 
-Measure the performance requirements defined by NFR-1 to NFR-3
-using a documented local test environment.
+`tests/performance/test_performance_and_durability.py` verifies committed
+state after reopening SQLite. To measure NFR-1 and NFR-2, run
+`$env:RUN_PERFORMANCE="1"; python -m pytest -q -s tests/performance` in
+PowerShell (or `RUN_PERFORMANCE=1 python -m pytest -q -s tests/performance` in
+POSIX shells). It reports transfer and wallet-read p95 latency under 10
+concurrent clients and reconciliation time for a valid 10,000-entry ledger.
+The local machine and OS are part of the measurement evidence; opt-in timings
+are excluded from ordinary CI because shared runners add noise.
 
 ## CI Requirements
 

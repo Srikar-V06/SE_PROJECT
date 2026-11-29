@@ -26,3 +26,4 @@ ledger_api = ["db/migrations/*.sql", "static/*.html", "static/*.css", "static/*.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["performance: opt-in timing verification for SRS performance limits"]
