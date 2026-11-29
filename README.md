@@ -54,7 +54,7 @@ python -m pip install -e .
 python -c "from ledger_api.db import SQLiteDatabase; SQLiteDatabase('data/ledger.sqlite3').initialize()"
 ```
 
-The database provider enables WAL, foreign keys, a five-second busy timeout
+The database provider enables WAL, foreign keys, a 30-second busy timeout
 and FULL synchronous mode. Financial writes should use
 `SQLiteDatabase.write_transaction()` and pass its connection to every
 repository participating in the operation.

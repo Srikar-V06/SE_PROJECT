@@ -13,7 +13,7 @@ from ledger_api.domain.errors import DatabaseBusyError
 class SQLiteDatabase:
     """Provides short-lived SQLite connections configured for this service."""
 
-    def __init__(self, path: str | Path, *, busy_timeout_ms: int = 5_000) -> None:
+    def __init__(self, path: str | Path, *, busy_timeout_ms: int = 30_000) -> None:
         if str(path) == ":memory:":
             raise ValueError("SQLiteDatabase requires a file-backed database path")
         self.path = Path(path)

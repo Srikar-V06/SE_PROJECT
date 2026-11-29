@@ -11,7 +11,8 @@ balances or duplicate ledger transactions.
 
 - Enable SQLite WAL mode.
 - Use BEGIN IMMEDIATE for financial write transactions.
-- Configure a five-second busy timeout.
+- Configure a 30-second busy timeout so bursts of serialized writes can
+  queue without returning transient `DB_BUSY` errors under expected load.
 - Enable foreign keys and FULL synchronous mode.
 - Commit ledger entries, balances and idempotency records atomically.
 - Return 503 DB_BUSY when the write lock cannot be acquired in time.

@@ -53,7 +53,7 @@ Financial writes execute inside a single SQLite transaction using
 BEGIN IMMEDIATE. Ledger entries, wallet balances and idempotency
 records are committed together. Any failure rolls back the operation.
 
-SQLite uses WAL mode, foreign key enforcement, a five-second busy
+SQLite uses WAL mode, foreign key enforcement, a 30-second busy
 timeout and FULL synchronous mode.
 
 ## Authentication and Authorization
