@@ -13,11 +13,19 @@ const walletList = document.getElementById("wallet-list");
 const emptyWallets = document.getElementById("empty-wallets");
 const welcomeName = document.getElementById("welcome-name");
 const userRole = document.getElementById("user-role");
+const navigationLinks = document.querySelectorAll(".nav-link");
 
 let session = null;
 let currentUser = null;
 let expiryTimer = null;
 let busy = false;
+
+for (const link of navigationLinks) {
+    link.addEventListener("click", () => {
+        for (const item of navigationLinks) item.classList.remove("active");
+        link.classList.add("active");
+    });
+}
 
 const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
 
@@ -49,6 +57,7 @@ function clearSession(message = "", type = "") {
     emptyWallets.hidden = false;
     welcomeName.textContent = "";
     userRole.textContent = "";
+    document.getElementById("admin-nav").hidden = true;
 
     loginForm.reset();
     registerForm.reset();
@@ -263,6 +272,7 @@ async function loadDashboard() {
     welcomeName.textContent = `Welcome, ${user.name}`;
     userRole.textContent = user.role;
     document.getElementById("admin-panel").hidden = user.role !== "ADMIN";
+    document.getElementById("admin-nav").hidden = user.role !== "ADMIN";
 
     await refreshWallets();
 
