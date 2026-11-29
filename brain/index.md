@@ -1,6 +1,7 @@
 # Brain Index
 
 ## Projects
+- [[ai-session-phase6-final-integrity]] - Phase 6 corruption detection coverage for hash links, entry ordering, and orphan transactions.
 - [[ai-session-phase5-performance]] - Phase 5 performance measurements and restart durability.
 - [[ai-session-phase5-system-tests]] - Phase 5 API system lifecycle test and verification.
 - [[ai-session-phase5-security]] - Phase 5 endpoint review, transfer simulation and platform evidence.

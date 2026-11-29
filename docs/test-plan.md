@@ -99,6 +99,14 @@ These tests are performed only against the isolated test application.
 Every significant corrected defect must have a regression test.
 Track the observed behavior, fix and regression case in the [defect log](defect-log.md).
 
+### Phase 6 final integrity checks
+
+`tests/integrity/test_final_integrity.py` corrupts isolated database copies to
+verify detection of a broken previous-hash pointer and a gap in sequential
+ledger entry IDs. It also verifies reconciliation reports a transaction with
+no postings. Existing Phase 5 tests cover altered hashes/amounts, unbalanced
+transactions and cached-balance mismatches.
+
 ### Phase 4 integration coverage
 
 | Scenario | Pytest module under `tests/` |
@@ -140,11 +148,11 @@ brain schema audit no longer uses `continue-on-error`.
 
 ## Test Status
 
-The Phase 4 API verification branch adds direct integration coverage for
-funding, transfer authorization, validation, idempotent replay and concurrent
-identical requests. Broader Phase 5 system, reconciliation, performance and
-cross-platform tests remain planned and must not be reported as passed before
-being implemented and executed.
+Phase 5 system, security, concurrency and performance coverage is present in
+the repository. Performance timing tests are opt-in; their last local Windows
+run exceeded the NFR-1 transfer and wallet-read latency limits, while
+10,000-entry reconciliation and restart durability passed. Platform matrix
+results must be confirmed from CI before recording cross-platform verification.
 
 ## References
 
