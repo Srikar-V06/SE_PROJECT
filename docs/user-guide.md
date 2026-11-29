@@ -173,15 +173,11 @@ browser's authentication state.
 If server-side revocation cannot be confirmed, the browser
 clears the local session and displays an appropriate message.
 
-## Phase 5 functionality
+## Browser financial operations
 
-The following features remain planned:
-
-- Browser transfer forms and receipts.
-- Browser transaction history.
-- Browser administrator controls.
-- Ledger reconciliation.
-- Complete browser system testing.
+The dashboard includes transfer forms and receipts, wallet history, reversal
+controls and administrator reconciliation. The browser workflow is covered by
+the desktop and 360-pixel cases in `tests/browser/wallet_browser.py`.
 
 ## References
 

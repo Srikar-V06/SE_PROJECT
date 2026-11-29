@@ -8,7 +8,7 @@ It supports idempotent transfers, safe concurrent balance updates, reversals and
 
 ## Status
 
-Phase 4 - Core Implementation II.
+Phase 5 - Advanced Features and Testing, with Phase 6 review work in progress.
 
 Implemented functionality includes:
 
@@ -22,8 +22,10 @@ Implemented functionality includes:
 - Browser registration, login and wallet dashboard.
 - Automated integration, regression and lint checks.
 
-Administrative reconciliation and the complete browser
-financial workflows remain Phase 5 tasks.
+Administrative reconciliation and browser financial workflows are implemented.
+Phase 5 includes system, security, concurrency, performance and durability tests.
+The recorded local Windows performance run exceeded the NFR-1 transfer and
+wallet-read latency limits; see [the test plan](docs/test-plan.md) for details.
 
 ## Repository layout
 - `brain/`: team knowledge base (Obsidian vault, PARA folders)
