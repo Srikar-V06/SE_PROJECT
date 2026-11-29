@@ -128,6 +128,10 @@ Every push and pull request must run:
 - Brain validation
 - Skill validation
 
+The Python test job runs on `ubuntu-latest`, `windows-latest` and `macos-latest`.
+Coverage XML is uploaded from Linux only. Every CI job is a hard failure; the
+brain schema audit no longer uses `continue-on-error`.
+
 ## Test Status
 
 The Phase 4 API verification branch adds direct integration coverage for
