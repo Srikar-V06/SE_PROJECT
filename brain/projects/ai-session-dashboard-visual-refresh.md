@@ -3,7 +3,7 @@ title: Dashboard visual refresh
 type: project
 status: draft
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 author: BharathVikas-T
 tags: [ui, dashboard, responsive]
 sources: ["src/ledger_api/static/index.html", "src/ledger_api/static/styles.css", "src/ledger_api/static/app.js"]
@@ -30,6 +30,12 @@ flows remain the same.
 The change is limited to the static dashboard markup, stylesheet and the small
 role-visibility update in the existing app script. No backend or API contract
 changes are involved.
+
+## Follow-up
+
+The pulled workspace-pages update makes the sidebar navigate one page at a
+time, keeping its active item synchronized with the selected page. The active
+link exposes `aria-current="page"`.
 
 ## What failed
 

@@ -33,6 +33,7 @@
 - [[ai-session-phase6-final-integrity]] — Phase 6 final ledger integrity tests
 - [[ai-session-phase6-release]] — Phase 6 release verification
 - [[ai-session-ui-design]] — AI Session - UI Design and Session Management
+- [[ai-session-ui-toast-timeout]] — Auto-dismiss status popups; funding guidance remains outside the UI.
 - [[ai-session-workspace-pages]] — Workspace navigation and administrator page
 - [[skill-eval-brain-query]] — Brain Query Skill Evaluation
 - [[skill-eval-brain-refine]] — Brain Refine Skill Evaluation

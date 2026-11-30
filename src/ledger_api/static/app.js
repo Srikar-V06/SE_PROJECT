@@ -26,6 +26,7 @@ const overviewEmpty = document.getElementById("overview-empty");
 let session = null;
 let currentUser = null;
 let expiryTimer = null;
+let messageTimer = null;
 let busy = false;
 let adminSignIn = false;
 
@@ -59,8 +60,21 @@ window.addEventListener("hashchange", showPage);
 
 
 function showMessage(message, type = "") {
+    if (messageTimer !== null) {
+        window.clearTimeout(messageTimer);
+        messageTimer = null;
+    }
+
     statusMessage.textContent = message;
     statusMessage.className = type;
+
+    if (message && message !== "Loading…") {
+        messageTimer = window.setTimeout(() => {
+            statusMessage.textContent = "";
+            statusMessage.className = "";
+            messageTimer = null;
+        }, 4000);
+    }
 }
 
 
