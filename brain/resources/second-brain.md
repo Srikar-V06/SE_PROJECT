@@ -8,7 +8,7 @@ author: Srikar-V06
 tags: [second-brain, obsidian, para]
 sources: [https://help.obsidian.md, https://fortelabs.com/blog/para/, SDLC_and_Workflow.pdf]
 links: ["[[agent-skills]]", "[[ai-policy]]"]
-requirements: [SB-1, SB-4]
+requirements: [SB-1]
 ---
 
 ## Summary

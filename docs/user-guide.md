@@ -66,7 +66,7 @@ Financial requests require strict integer amounts between
 
 ## Transfers
 
-The transfer API is implemented in Phase 4.
+In the dashboard, choose your sender wallet and enter the recipient wallet ID.
 
 Endpoint: POST /transfers
 
@@ -81,9 +81,9 @@ details and balanced ledger entries.
 
 The request must include an Idempotency-Key header.
 
-Transfer operations are currently available through the
-interactive API documentation. The browser transfer screen
-will be introduced in Phase 5.
+Enter the amount in major units and select Send transfer. The receipt shows
+the transaction ID and both entries. If the response is lost, choose Retry
+same request on the same page to recover the original result.
 
 ## Wallet funding
 
@@ -175,9 +175,19 @@ clears the local session and displays an appropriate message.
 
 ## Browser financial operations
 
-The dashboard includes transfer forms and receipts, wallet history, reversal
-controls and administrator reconciliation. The browser workflow is covered by
-the desktop and 360-pixel cases in `tests/browser/wallet_browser.py`.
+Use **Overview** to check balances, **Wallets** to create and refresh wallets,
+**Transfer** to send funds, and **Activity** to inspect wallet history and
+transaction details.
+
+On the sign-in screen, choose **Sign in as admin** and enter the email and
+password for your provisioned administrator account. This opens **Admin**
+directly. From there you can fund a wallet, reverse a transaction, run
+reconciliation, look up a wallet or transaction by ID, and browse the global
+ledger. To provision a separate administrator account, use the local
+`create-admin` command in the [developer guide](developer-guide.md).
+
+The desktop and 360-pixel cases in `tests/browser/wallet_browser.py` exercise
+these views and their role restrictions.
 
 ## References
 

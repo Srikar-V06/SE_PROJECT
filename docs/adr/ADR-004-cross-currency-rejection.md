@@ -4,7 +4,7 @@
 - Date: 2026-11-20
 - Requirements: FR-2.6, BR-2, DR-8, TBD-4
 - Brain note: [[double-entry-bookkeeping]]
-- Issue: #<issue-number>
+- Issue: #12 (database and ledger design)
 
 ## Context
 The system holds INR and USD wallets. Moving money between currencies needs exchange rates, rounding rules and fees, which are out of scope for v1.0.

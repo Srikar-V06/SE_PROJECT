@@ -532,7 +532,7 @@ components:
             $ref: '#/components/schemas/Error'
 
     DatabaseBusy:
-      description: DB_BUSY
+      description: Writer lock timed out (DB_BUSY). For a keyed operation, retry with the same key and payload.
       content:
         application/json:
           schema:

@@ -28,18 +28,9 @@ function line(container, text) {
 }
 
 export function setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance }) {
-    let offset = 0;
     const pending = new Map();
     const historyWallet = byId("history-wallet");
     const receipt = byId("receipt");
-    const historyList = byId("history-list");
-
-    function resetHistory() {
-        offset = 0;
-        historyList.replaceChildren();
-        byId("previous-page").hidden = true;
-        byId("next-page").hidden = true;
-    }
 
     function setWallets(wallets) {
         for (const select of [byId("sender"), historyWallet]) {
@@ -75,7 +66,8 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         }
         setWallets([]);
         resetHistory();
-        byId("admin-panel").hidden = true;
+        resetAdminLedger();
+        byId("admin-wallet-result").replaceChildren();
         byId("receipt-details").replaceChildren();
         byId("report").replaceChildren();
         receipt.hidden = true;
@@ -85,7 +77,7 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         return `Entry ${entry.entry_id} · ${entry.created_at} · ${entry.direction} · ${formatBalance(entry.amount_minor, entry.currency)}`;
     }
 
-    function showReceipt(tx) {
+    function showReceipt(tx, page) {
         const details = byId("receipt-details");
         details.replaceChildren();
         line(details, tx.type + " · " + tx.transaction_id);
@@ -93,8 +85,9 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         if (tx.description) line(details, tx.description);
         if (tx.reversal_of_transaction_id) line(details, "Reversal of " + tx.reversal_of_transaction_id);
         for (const entry of tx.entries) line(details, entryText(entry) + " · Account " + entry.account_id);
+        page.append(receipt);
         receipt.hidden = false;
-        receipt.focus();
+        if (!page.hidden) receipt.focus();
     }
 
     function financialForm(id, buildRequest) {
@@ -131,8 +124,9 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
                 button.textContent = intent.label;
                 pending.delete(form);
                 form.reset();
-                showReceipt(tx);
+                showReceipt(tx, form.closest("[data-page]"));
                 resetHistory();
+                resetAdminLedger();
                 try {
                     await refreshWallets();
                 } catch (error) {
@@ -161,41 +155,103 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         body: {}
     }));
 
-    async function loadHistory(start) {
-        const wallet = historyWallet.value;
-        const page = await api(`/ledger-entries?wallet_id=${wallet}&offset=${start}&limit=${pageSize + 1}`);
-        if (wallet !== historyWallet.value) {
-            showMessage("Select View entries for this wallet.");
-            return;
-        }
-        offset = start;
-        historyList.replaceChildren();
-        for (const entry of page.entries.slice(0, pageSize)) {
-            const card = document.createElement("article");
-            line(card, entryText(entry));
-            const detail = document.createElement("button");
-            detail.type = "button";
-            detail.className = "secondary";
-            detail.textContent = "View transaction " + entry.transaction_id;
-            detail.addEventListener("click", () => runAction(async () => {
-                showReceipt(await api("/transactions/" + entry.transaction_id));
-                showMessage("Transaction details loaded.");
-            }));
-            card.append(detail);
-            historyList.append(card);
-        }
-        byId("previous-page").hidden = start === 0;
-        byId("next-page").hidden = page.entries.length <= pageSize;
-        if (!page.entries.length) line(historyList, "No ledger entries for this wallet.");
-        showMessage("History loaded. Page " + (start / pageSize + 1) + ".");
+    async function showTransaction(transactionId, page) {
+        showReceipt(await api("/transactions/" + transactionId), page);
+        showMessage("Transaction details loaded.");
     }
+
+    function setupEntryList(list, previous, next, { walletSelect, status } = {}) {
+        let offset = 0;
+        const view = list.closest("[data-page]");
+
+        async function load(start) {
+            const wallet = walletSelect?.value;
+            if (walletSelect && !wallet) return;
+            const query = new window.URLSearchParams({ offset: start, limit: pageSize + 1 });
+            if (wallet) query.set("wallet_id", wallet);
+            if (status) status.textContent = "Loading ledger entries…";
+            let page;
+            try {
+                page = await api("/ledger-entries?" + query);
+            } catch (error) {
+                if (status?.textContent) status.textContent = error.message;
+                throw error;
+            }
+            if (wallet !== walletSelect?.value) return;
+
+            offset = start;
+            list.replaceChildren();
+            for (const entry of page.entries.slice(0, pageSize)) {
+                const card = document.createElement("article");
+                line(card, entryText(entry));
+                const detail = document.createElement("button");
+                detail.type = "button";
+                detail.className = "secondary";
+                detail.textContent = "View transaction " + entry.transaction_id;
+                detail.addEventListener("click", () => runAction(() => showTransaction(entry.transaction_id, view)));
+                card.append(detail);
+                list.append(card);
+            }
+            previous.hidden = start === 0;
+            next.hidden = page.entries.length <= pageSize;
+            const pageNumber = start / pageSize + 1;
+            if (status) {
+                status.textContent = page.entries.length
+                    ? `Page ${pageNumber} · Entries ${start + 1}–${start + Math.min(page.entries.length, pageSize)}`
+                    : "No ledger entries yet.";
+            } else if (!page.entries.length) {
+                line(list, "No ledger entries.");
+            }
+            showMessage(status ? "" : "Ledger entries loaded. Page " + pageNumber + ".");
+        }
+
+        previous.addEventListener("click", () => runAction(() => load(offset - pageSize)));
+        next.addEventListener("click", () => runAction(() => load(offset + pageSize)));
+        return {
+            load,
+            reset() {
+                offset = 0;
+                list.replaceChildren();
+                if (status) status.textContent = "";
+                previous.hidden = true;
+                next.hidden = true;
+            }
+        };
+    }
+
+    const { load: loadHistory, reset: resetHistory } = setupEntryList(
+        byId("history-list"), byId("previous-page"), byId("next-page"), { walletSelect: historyWallet }
+    );
     historyWallet.addEventListener("change", resetHistory);
     byId("history-form").addEventListener("submit", event => {
         event.preventDefault();
         runAction(() => loadHistory(0));
     });
-    byId("previous-page").addEventListener("click", () => runAction(() => loadHistory(offset - pageSize)));
-    byId("next-page").addEventListener("click", () => runAction(() => loadHistory(offset + pageSize)));
+    const { load: loadAdminLedger, reset: resetAdminLedger } = setupEntryList(
+        byId("admin-ledger-list"), byId("previous-admin-page"), byId("next-admin-page"),
+        { status: byId("admin-ledger-status") }
+    );
+    byId("load-admin-ledger").addEventListener("click", () => runAction(() => loadAdminLedger(0)));
+
+    const walletLookup = byId("admin-wallet-form");
+    const transactionLookup = byId("admin-transaction-form");
+    for (const form of [walletLookup, transactionLookup]) {
+        form.addEventListener("input", event => event.target.setCustomValidity(""));
+    }
+    walletLookup.addEventListener("submit", event => {
+        event.preventDefault();
+        runAction(async () => {
+            const result = byId("admin-wallet-result");
+            result.replaceChildren();
+            const wallet = await api("/wallets/" + fieldValue("lookup-wallet", uuid));
+            line(result, formatBalance(wallet.balance_minor, wallet.currency));
+            line(result, "Owner ID: " + wallet.user_id);
+        });
+    });
+    transactionLookup.addEventListener("submit", event => {
+        event.preventDefault();
+        runAction(() => showTransaction(fieldValue("lookup-transaction", uuid), byId("admin-panel")));
+    });
     byId("reconcile").addEventListener("click", () => runAction(async () => {
         const report = byId("report");
         report.replaceChildren();

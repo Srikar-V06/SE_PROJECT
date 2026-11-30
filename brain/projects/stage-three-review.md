@@ -33,3 +33,7 @@ still needed final evidence.
 
 Update the SRS and affected tests if those merges change observed behavior.
 Route changed decisions through a reviewed PR and ADR under C-8.
+
+## Phase 6 follow-up on 29 November
+
+Haneesh's PR #52 delivered the SQL check, demo seed and simulate-transfer skill. Bharath's PRs #53 through #57 added concurrency, system, security, CI and performance evidence. PR #61 increased the writer wait to 30 seconds; the SRS still specifies five. The Windows transfer/read p95 values were 234.3/123.9 ms against limits of 200/100 ms. The macOS run recorded 32.0/11.8 ms. Both reconciled 10,000 entries within five seconds. The five-second load and forced-lock rollback checks, per-member local runs and verification of required branch checks remain follow-ups. See [[stage-four-review]] and the release evidence in PR #62.

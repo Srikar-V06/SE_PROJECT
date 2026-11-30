@@ -4,7 +4,7 @@
 - Date: 2026-11-20
 - Requirements: FR-4.5, FR-5.4, TBD-3
 - Brain note: [[hash-chain-integrity]]
-- Issue: #<issue-number>
+- Issue: #12 (database and ledger design)
 
 ## Context
 Triggers stop casual edits, but someone with direct database access could still disable them and alter rows. The ledger needs tamper-evidence that reconciliation can verify.

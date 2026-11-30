@@ -33,10 +33,9 @@ changes are involved.
 
 ## Follow-up
 
-The sidebar now derives its active item from the dashboard section at the
-current scroll position. This keeps Overview highlighted at the top and changes
-the selected item as Wallets, Transfer, Activity or Administration scrolls into
-view. The active link also exposes `aria-current="location"`.
+The pulled workspace-pages update makes the sidebar navigate one page at a
+time, keeping its active item synchronized with the selected page. The active
+link exposes `aria-current="page"`.
 
 ## What failed
 

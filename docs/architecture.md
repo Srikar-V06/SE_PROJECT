@@ -54,7 +54,13 @@ BEGIN IMMEDIATE. Ledger entries, wallet balances and idempotency
 records are committed together. Any failure rolls back the operation.
 
 SQLite uses WAL mode, foreign key enforcement, a 30-second busy
-timeout and FULL synchronous mode.
+timeout and FULL synchronous mode. The default wait was raised in PR #61.
+FR-3.5 specifies five seconds. Release evidence tracks this discrepancy.
+
+Reconciliation opens a read transaction and loads transactions, wallets,
+treasuries and entries from the same WAL snapshot. A concurrent transfer can
+commit while the report is reading. The report checks the copied rows after
+closing the connection. See [ADR-007](adr/ADR-007.md).
 
 ## Authentication and Authorization
 
