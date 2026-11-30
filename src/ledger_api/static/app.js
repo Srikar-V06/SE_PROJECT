@@ -18,6 +18,7 @@ const navigationLinks = document.querySelectorAll(".nav-link");
 let session = null;
 let currentUser = null;
 let expiryTimer = null;
+let messageTimer = null;
 let busy = false;
 
 for (const link of navigationLinks) {
@@ -31,8 +32,21 @@ const operations = setupOperations({ api, runAction, showMessage, refreshWallets
 
 
 function showMessage(message, type = "") {
+    if (messageTimer !== null) {
+        window.clearTimeout(messageTimer);
+        messageTimer = null;
+    }
+
     statusMessage.textContent = message;
     statusMessage.className = type;
+
+    if (message && message !== "Loading…") {
+        messageTimer = window.setTimeout(() => {
+            statusMessage.textContent = "";
+            statusMessage.className = "";
+            messageTimer = null;
+        }, 4000);
+    }
 }
 
 
