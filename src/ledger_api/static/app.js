@@ -21,12 +21,46 @@ let expiryTimer = null;
 let messageTimer = null;
 let busy = false;
 
-for (const link of navigationLinks) {
-    link.addEventListener("click", () => {
-        for (const item of navigationLinks) item.classList.remove("active");
-        link.classList.add("active");
-    });
+function updateActiveNavigation() {
+    if (dashboardView.hidden) {
+        return;
+    }
+
+    const sections = Array.from(navigationLinks, (link) => ({
+        link,
+        target: document.getElementById(link.getAttribute("href").slice(1))
+    })).filter(({ link, target }) => !link.hidden && target && !target.hidden);
+
+    if (sections.length === 0) {
+        return;
+    }
+
+    let activeSection = sections[0];
+
+    for (const section of sections.slice(1)) {
+        if (section.target.getBoundingClientRect().top <= 150) {
+            activeSection = section;
+        }
+    }
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        activeSection = sections[sections.length - 1];
+    }
+
+    for (const { link } of sections) {
+        const isActive = link === activeSection.link;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    }
 }
+
+window.addEventListener("scroll", updateActiveNavigation, { passive: true });
+window.addEventListener("resize", updateActiveNavigation);
+window.addEventListener("hashchange", updateActiveNavigation);
 
 const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
 
@@ -54,6 +88,10 @@ function showView(view) {
     loginView.hidden = view !== "login";
     registerView.hidden = view !== "register";
     dashboardView.hidden = view !== "dashboard";
+
+    if (view === "dashboard") {
+        window.requestAnimationFrame(updateActiveNavigation);
+    }
 }
 
 

@@ -1,5 +1,6 @@
 # Brain Log
 
+- 2026-11-30 | update | [[ai-session-dashboard-visual-refresh]] | corrected sidebar selection so it follows the section currently in view | BharathVikas-T
 - 2026-11-30 | add and index | [[ai-session-ui-toast-timeout]] | recorded transient UI notices and the decision to keep funding instructions out of the transfer panel | BharathVikas-T
 - 2026-11-29 | add and index | [[ai-session-concurrency-timeout]] | documented the CI contention failure and increased the SQLite busy timeout to 30 seconds | BharathVikas-T
 - 2026-11-29 | add and index | [[ai-session-dashboard-visual-refresh]] | recorded the responsive dashboard visual refresh and retained existing financial flows | BharathVikas-T

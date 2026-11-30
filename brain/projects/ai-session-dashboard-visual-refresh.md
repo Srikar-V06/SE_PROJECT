@@ -3,7 +3,7 @@ title: Dashboard visual refresh
 type: project
 status: draft
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 author: BharathVikas-T
 tags: [ui, dashboard, responsive]
 sources: ["src/ledger_api/static/index.html", "src/ledger_api/static/styles.css", "src/ledger_api/static/app.js"]
@@ -30,6 +30,13 @@ flows remain the same.
 The change is limited to the static dashboard markup, stylesheet and the small
 role-visibility update in the existing app script. No backend or API contract
 changes are involved.
+
+## Follow-up
+
+The sidebar now derives its active item from the dashboard section at the
+current scroll position. This keeps Overview highlighted at the top and changes
+the selected item as Wallets, Transfer, Activity or Administration scrolls into
+view. The active link also exposes `aria-current="location"`.
 
 ## What failed
 
