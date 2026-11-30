@@ -1,7 +1,7 @@
 # Brain Index
 
 ## Projects
-- [[ai-session-ui-toast-timeout]] - Auto-dismiss status popups and explain administrator funding for local transfer tests.
+- [[ai-session-ui-toast-timeout]] - Auto-dismiss status popups; funding guidance remains outside the UI.
 - [[ai-session-concurrency-timeout]] - Increased SQLite lock wait to accommodate the 50-transfer write-load check.
 - [[ai-session-dashboard-visual-refresh]] - Vercel-inspired responsive workspace styling for the existing wallet dashboard.
 - [[ai-session-phase6-cleanup]] - Phase 6 cleanup of outdated project status documentation.

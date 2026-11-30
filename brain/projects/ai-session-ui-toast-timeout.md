@@ -21,8 +21,7 @@ zero-balance wallet for local transfer testing.
 - Success, error and informational status messages clear after four seconds.
 - A new status message cancels the previous message timer.
 - The `Loading…` status stays visible until the request completes.
-- The transfer form explains that an ADMIN must fund a wallet before it can
-  send a transfer.
+- Per the user's preference, the transfer form contains no funding guidance.
 
 ## Funding behavior
 
