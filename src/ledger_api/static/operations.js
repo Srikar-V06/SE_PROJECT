@@ -27,7 +27,7 @@ function line(container, text) {
     container.append(p);
 }
 
-export function setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance }) {
+export function setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance, isAdmin }) {
     const pending = new Map();
     const historyWallet = byId("history-wallet");
     const receipt = byId("receipt");
@@ -73,8 +73,9 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         receipt.hidden = true;
     }
 
-    function entryText(entry) {
-        return `Entry ${entry.entry_id} · ${entry.created_at} · ${entry.direction} · ${formatBalance(entry.amount_minor, entry.currency)}`;
+    function entryText(entry, includeEntryNumber = true) {
+        const entryNumber = includeEntryNumber ? `Entry ${entry.entry_id} · ` : "";
+        return `${entryNumber}${entry.created_at} · ${entry.direction} · ${formatBalance(entry.amount_minor, entry.currency)}`;
     }
 
     function showReceipt(tx, page) {
@@ -84,7 +85,9 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
         line(details, tx.created_at);
         if (tx.description) line(details, tx.description);
         if (tx.reversal_of_transaction_id) line(details, "Reversal of " + tx.reversal_of_transaction_id);
-        for (const entry of tx.entries) line(details, entryText(entry) + " · Account " + entry.account_id);
+        for (const entry of tx.entries) {
+            line(details, entryText(entry, isAdmin()) + " · Account " + entry.account_id);
+        }
         page.append(receipt);
         receipt.hidden = false;
         if (!page.hidden) receipt.focus();
@@ -183,7 +186,7 @@ export function setupOperations({ api, runAction, showMessage, refreshWallets, f
             list.replaceChildren();
             for (const entry of page.entries.slice(0, pageSize)) {
                 const card = document.createElement("article");
-                line(card, entryText(entry));
+                line(card, entryText(entry, isAdmin() || status !== undefined));
                 const detail = document.createElement("button");
                 detail.type = "button";
                 detail.className = "secondary";

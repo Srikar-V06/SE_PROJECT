@@ -1,5 +1,6 @@
 # Brain Log
 
+- 2026-11-30 | add and index | [[ai-session-user-transaction-display]] | documented role-aware hiding of internal ledger entry numbers from regular-user receipts and history | BharathVikas-T
 - 2026-11-30 | update | [[ai-session-dashboard-visual-refresh]] | reconciled the sidebar note with the pulled page-based navigation | BharathVikas-T
 - 2026-11-30 | add and index | [[ai-session-ui-toast-timeout]] | recorded transient UI notices and the decision to keep funding instructions out of the transfer panel | BharathVikas-T
 - 2026-11-29 | add and index | [[ai-session-concurrency-timeout]] | documented the CI contention failure and increased the SQLite busy timeout to 30 seconds | BharathVikas-T
