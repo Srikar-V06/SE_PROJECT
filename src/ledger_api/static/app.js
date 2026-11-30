@@ -30,7 +30,14 @@ let messageTimer = null;
 let busy = false;
 let adminSignIn = false;
 
-const operations = setupOperations({ api, runAction, showMessage, refreshWallets, formatBalance });
+const operations = setupOperations({
+    api,
+    runAction,
+    showMessage,
+    refreshWallets,
+    formatBalance,
+    isAdmin: () => currentUser?.role === "ADMIN"
+});
 
 function showPage() {
     if (dashboardView.hidden || currentUser === null) return;
