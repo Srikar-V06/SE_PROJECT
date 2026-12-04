@@ -81,6 +81,15 @@ token valid for 30 minutes. Send it in the Authorization header as
 
 ## Documentation
 
+### Submission 2 · Design
+
+- [Design document and diagrams](docs/architecture.md)
+- [Architecture Decision Records](docs/adr/)
+- [Brain refine](skills/brain/brain-refine/SKILL.md), [brain query](skills/brain/brain-query/SKILL.md) and [local check](skills/local-check/SKILL.md)
+- [Obsidian vault index](brain/index.md), [activity log](brain/log.md) and [Stage 2 review](brain/projects/stage-two-review.md)
+
+### Project guides
+
 - [User Guide](docs/user-guide.md)
 - [Developer Guide](docs/developer-guide.md)
 - [API Specification](docs/openapi.yaml)

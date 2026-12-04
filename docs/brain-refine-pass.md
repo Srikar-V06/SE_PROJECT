@@ -15,7 +15,7 @@ This pass covers Bharath's Phase 2 brain and skill deliverables. It follows the 
 - Added all existing resource-note files to `brain/index.md`; marked incomplete teammate-owned notes for their authors instead of silently editing them.
 - Fixed a malformed, concatenated entry in `brain/log.md` and recorded this AI-assisted session.
 - Added the project-required `PRAGMA synchronous=FULL` setting and its durability tradeoff to ADR-001, with the official SQLite reference.
-- Improved `skills/brain-refine/SKILL.md` so it checks required fields, resource sections, placeholder content, and index coverage, and respects note ownership.
+- Improved [brain-refine](../skills/brain/brain-refine/SKILL.md) so it checks required fields, resource sections, placeholder content, and index coverage, and respects note ownership.
 - Recorded skill evaluations in `docs/skill-evals/`.
 
 ## Audit findings

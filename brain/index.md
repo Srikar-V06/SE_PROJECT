@@ -7,6 +7,7 @@
 - [[ai-session-concurrency-timeout]] — AI session - SQLite concurrency timeout
 - [[ai-session-dashboard-visual-refresh]] — Dashboard visual refresh
 - [[ai-session-dev-planning-ci]] — AI Session - Development Planning and CI
+- [[ai-session-design-submission]] — Submission 2 design and vault verification
 - [[ai-session-final-documentation]] — Final documentation and brain review
 - [[ai-session-phase2-brain-refine]] — AI Session - Phase 2 Brain Refinement
 - [[ai-session-phase3-agents-commands]] — AI Session - Phase 3 Project Commands and Local Verification
@@ -41,6 +42,7 @@
 - [[skill-eval-local-check]] — Local Check Skill Evaluation
 - [[stage-four-review]] — Stage 4 documentation review and mock viva
 - [[stage-three-review]] — Stage 3 review
+- [[stage-two-review]] — Stage 2 design review and walkthrough
 
 ## Areas
 

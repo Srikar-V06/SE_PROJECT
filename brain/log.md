@@ -106,3 +106,10 @@
 - 2026-11-30 | update | [[ai-session-workspace-pages]] | recorded global ledger loading feedback and regression coverage | Srikar-V06
 
 - 2026-11-30 | update | [[ai-session-workspace-pages]] | recorded UI asset revalidation and ledger navigation regression | Srikar-V06
+
+- 2026-12-04 | add and index | [[stage-two-review]] | recorded Stage 2 design evidence and walkthrough | Srikar-V06
+- 2026-12-04 | add and index | [[ai-session-design-submission]] | recorded the design checklist audit | Srikar-V06
+- 2026-12-04 | update source path | [[skill-eval-brain-query]] | linked the relocated workflow | Srikar-V06
+- 2026-12-04 | update source path | [[skill-eval-brain-refine]] | linked the relocated workflow | Srikar-V06
+
+- 2026-12-04 | update | [[ai-session-design-submission]] | recorded the dependency mismatch in PR #68 CI | Srikar-V06

@@ -50,7 +50,7 @@ Resource notes use these sections: Summary, Key points, Relevance to this projec
 - ADRs live in docs/adr/ as ADR-001.md, ADR-002.md, and so on.
 
 ## Skills directory
-- Skills live in skills/<skill-name>/SKILL.md
+- Skills live in skills/<skill-name>/SKILL.md. Brain-refine and brain-query live in skills/brain/<skill-name>/SKILL.md.
 - The folder name must match the name in the SKILL.md frontmatter.
 - Current skills: brain-ingest, brain-refine, brain-query, local-check, simulate-transfer
 - Every skill cites at least one brain note.
