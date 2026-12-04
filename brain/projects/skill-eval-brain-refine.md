@@ -7,7 +7,7 @@ updated: 2026-11-23
 author: haneeshreddy9
 tags: [skill-evaluation, brain-refine, documentation]
 sources:
-  - skills/brain-refine/SKILL.md
+  - skills/brain/brain-refine/SKILL.md
   - docs/skill-evals/brain-refine.md
   - AGENTS.md
 links: ["[[second-brain]]", "[[ai-policy]]"]

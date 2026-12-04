@@ -3,7 +3,7 @@ import re
 import sys
 
 errors = []
-for f in pathlib.Path("skills").glob("*/SKILL.md"):
+for f in sorted(pathlib.Path("skills").rglob("SKILL.md")):
     text = f.read_text(encoding="utf-8")
     m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.DOTALL)
     if not m:

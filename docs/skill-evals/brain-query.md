@@ -2,7 +2,7 @@
 
 Date: 2026-11-22
 
-Skill: `skills/brain-query/SKILL.md`
+Skill: [brain-query](../../skills/brain/brain-query/SKILL.md)
 Related: SK-3, SB-1, SB-3
 
 ## Method

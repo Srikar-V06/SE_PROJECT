@@ -7,7 +7,7 @@ updated: 2026-11-23
 author: haneeshreddy9
 tags: [skill-evaluation, brain-query, documentation]
 sources:
-  - skills/brain-query/SKILL.md
+  - skills/brain/brain-query/SKILL.md
   - docs/skill-evals/brain-query.md
   - brain/resources/sqlite-acid-wal.md
 links: ["[[sqlite-acid-wal]]", "[[agent-skills]]"]
