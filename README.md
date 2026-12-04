@@ -88,6 +88,13 @@ token valid for 30 minutes. Send it in the Authorization header as
 - [Brain refine](skills/brain/brain-refine/SKILL.md), [brain query](skills/brain/brain-query/SKILL.md) and [local check](skills/local-check/SKILL.md)
 - [Obsidian vault index](brain/index.md), [activity log](brain/log.md) and [Stage 2 review](brain/projects/stage-two-review.md)
 
+### Submission 3 · Testing
+
+- [Automated suite](tests/) and [testing plan, cases and execution results](docs/testing.md)
+- [Simulate transfer skill](skills/simulate-transfer/SKILL.md) and [skill evaluation results](docs/testing.md#skill-evaluations)
+- [Defect log](docs/defects.md) and [requirements traceability](docs/traceability.md)
+- [Stage 3 review](brain/projects/stage-three-review.md), [vault index](brain/index.md) and [activity log](brain/log.md)
+
 ### Project guides
 
 - [User Guide](docs/user-guide.md)

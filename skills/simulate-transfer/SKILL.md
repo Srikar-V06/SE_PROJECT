@@ -18,3 +18,4 @@ Final balances should be 2000 and 8000. A failed check exits nonzero.
 
 Record the outcome and any failed step in brain/log.md for SK-5 and AC-SK-3.
 The isolation and verification approach follows [[testing-strategy]].
+See the [Submission 3 skill evaluation](../../docs/testing.md#skill-evaluations) for observed results.

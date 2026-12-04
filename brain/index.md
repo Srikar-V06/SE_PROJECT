@@ -33,6 +33,7 @@
 - [[ai-session-phase6-demo]] — Phase 6 live wallet demonstration
 - [[ai-session-phase6-final-integrity]] — Phase 6 final ledger integrity tests
 - [[ai-session-phase6-release]] — Phase 6 release verification
+- [[ai-session-testing-submission]] — Submission 3 testing evidence
 - [[ai-session-ui-design]] — AI Session - UI Design and Session Management
 - [[ai-session-user-transaction-display]] — Hide internal ledger entry numbers in regular-user transaction views.
 - [[ai-session-ui-toast-timeout]] — Auto-dismiss status popups; funding guidance remains outside the UI.

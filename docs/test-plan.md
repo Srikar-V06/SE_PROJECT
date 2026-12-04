@@ -1,5 +1,8 @@
 # Test Plan
 
+See the [Submission 3 testing report](testing.md) for the current case
+inventory, execution results and skill evaluations.
+
 ## Phase 5 browser verification
 
 From the project environment install Playwright with `python -m pip install playwright`,
@@ -97,7 +100,7 @@ These tests are performed only against the isolated test application.
 ## Regression Tests
 
 Every significant corrected defect must have a regression test.
-Track the observed behavior, fix and regression case in the [defect log](defect-log.md).
+Track the observed behavior, fix and regression case in the [defect log](defects.md).
 
 ### Phase 6 final integrity checks
 
