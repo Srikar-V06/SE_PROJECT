@@ -88,7 +88,7 @@ FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7.
 | [Database ER diagram](design/er-diagram.md) and [SQL schema](schema.sql) | The seven entities, their keys, cardinalities and constraints |
 | [OpenAPI contract](openapi.yaml) and [UI design](ui-design.md) | API permissions, errors and the wallet interface |
 | [Architecture decisions](adr/) | SQLite durability, exact money, ledger integrity, authorization and other design decisions with brain citations |
-| [Traceability matrix](traceability-matrix.md) | Requirements and their design, test and review evidence |
+| [Traceability matrix](traceability.md) | Requirements and their design, test and review evidence |
 
 - [Hash Chain Design](design/hash-chain.md)
 - [[rest-api-design]]

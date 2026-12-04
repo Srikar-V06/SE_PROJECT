@@ -4,6 +4,7 @@ from datetime import datetime
 from secrets import token_urlsafe
 
 import pytest
+from ledger_test_helpers import make_ledger_scenario
 from test_wallet_operations_api import create_wallet, promote_admin, register_login
 
 from ledger_api.main import app
@@ -19,6 +20,37 @@ def posted_state(db):
             conn.execute("SELECT count(*) FROM ledger_entries").fetchone()[0],
             conn.execute("SELECT count(*) FROM idempotency_keys").fetchone()[0],
         )
+
+
+def test_writer_timeout_leaves_no_postings_and_allows_retry(client, db, monkeypatch):
+    scenario = make_ledger_scenario(client)
+    sender = scenario["sender"]["wallet_id"]
+    recipient = scenario["receiver"]["wallet_id"]
+    before = posted_state(db)
+    request = {
+        "headers": {
+            **scenario["sender_headers"],
+            "Idempotency-Key": "writer-timeout-retry",
+        },
+        "json": {
+            "sender_wallet_id": sender,
+            "recipient_wallet_id": recipient,
+            "amount_minor": 500,
+        },
+    }
+    monkeypatch.setattr(app.state.auth.db, "busy_timeout_ms", 50)
+
+    # A separate connection owns the write lock until the request returns.
+    with db.write_transaction():
+        blocked = client.post("/transfers", **request)
+        assert blocked.status_code == 503
+        assert blocked.json()["code"] == "DB_BUSY"
+
+    assert posted_state(db) == before
+    retry = client.post("/transfers", **request)
+    assert retry.status_code == 201
+    assert "Idempotent-Replayed" not in retry.headers
+    assert posted_state(db) == ({sender: 7000, recipient: 3000}, 3, 6, 3)
 
 
 def test_key_replay_and_expiry_across_login_sessions(

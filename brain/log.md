@@ -113,3 +113,7 @@
 - 2026-12-04 | update source path | [[skill-eval-brain-refine]] | linked the relocated workflow | Srikar-V06
 
 - 2026-12-04 | update | [[ai-session-design-submission]] | recorded the dependency mismatch in PR #68 CI | Srikar-V06
+
+- 2026-12-04 | add and index | [[ai-session-testing-submission]] | recorded isolated test runs and new timeout coverage | Srikar-V06
+- 2026-12-04 | update | [[stage-three-review]] | linked Submission 3 evidence and open gaps | Srikar-V06
+- 2026-12-04 | skill evaluation | simulate-transfer | 12 checks passed, including replay, competing spends, owner access and reconciliation | Srikar-V06
