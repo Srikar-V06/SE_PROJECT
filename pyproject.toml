@@ -9,6 +9,8 @@ description = "Financial ledger and digital wallet API"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110",
+    # FastAPI 0.165.1 passes optional logger arguments positionally.
+    "opentelemetry-api<1.46",
     "pydantic[email]>=2",
     "argon2-cffi",
     "uvicorn",

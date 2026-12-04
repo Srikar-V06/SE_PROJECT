@@ -42,3 +42,21 @@ All three repository validators passed. The citation and path check covered
 nested skill was rejected. The Windows local-check run passed build, lint,
 tests, server startup, health and the SQL check. Pytest passed 100 cases and
 skipped the two opt-in performance cases.
+
+## CI dependency mismatch
+
+PR #68's fresh CI environments resolved FastAPI 0.165.1 with OpenTelemetry
+1.46.0. FastAPI passed optional arguments to `get_logger` positionally.
+OpenTelemetry 1.46.0 made those arguments keyword-only, causing requests
+to raise `TypeError` and the browser tests to time out.
+The local submission audit ran with FastAPI 0.135.2 and passed.
+The project metadata now constrains OpenTelemetry to versions below 1.46
+until the supported FastAPI release uses the updated logger API.
+
+A fresh Windows environment reproduced the health endpoint failure with the
+same dependency versions as CI. With OpenTelemetry 1.45.3, dependency checks
+passed, the backend suite passed 100 tests with two opt-in benchmarks
+skipped, and both Edge browser journeys passed.
+
+- [GitHub Actions failure](https://github.com/Srikar-V06/SE_PROJECT/actions/runs/47387251851)
+- [OpenTelemetry 1.46.0 release notes](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.0)

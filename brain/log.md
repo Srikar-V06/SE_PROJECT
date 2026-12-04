@@ -111,3 +111,5 @@
 - 2026-12-04 | add and index | [[ai-session-design-submission]] | recorded the design checklist audit | Srikar-V06
 - 2026-12-04 | update source path | [[skill-eval-brain-query]] | linked the relocated workflow | Srikar-V06
 - 2026-12-04 | update source path | [[skill-eval-brain-refine]] | linked the relocated workflow | Srikar-V06
+
+- 2026-12-04 | update | [[ai-session-design-submission]] | recorded the dependency mismatch in PR #68 CI | Srikar-V06
