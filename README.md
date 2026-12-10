@@ -6,7 +6,7 @@
 A backend for a digital wallet with a tamper-evident, double-entry ledger.
 It supports idempotent transfers, safe concurrent balance updates, reversals and an administrative reconciliation check. Money is stored as integer minor units, and the database is SQLite.
 
-## Status
+## Status hi
 
 Phase 5 - Advanced Features and Testing, with Phase 6 review work in progress.
 
